@@ -2,7 +2,9 @@ from .forms import *
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from .services import api_client, proveedores
-from django.contrib.auth.decorators import login_required 
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import login
+from django.conf import settings
 from django.contrib.auth.models import User, Group
 from django.core.exceptions import PermissionDenied
 from django.http import JsonResponse, HttpResponse
@@ -17,6 +19,17 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 ########## VISTA DE BIENVENIDA #########
 def landing_login(request):
+    # DEMO: "Ingresar" inicia sesión automáticamente con el superusuario, sin credenciales.
+    # Solo activo con DEBUG=True para que nunca funcione en producción.
+    if request.method == "POST" and settings.DEBUG:
+        demo_user = User.objects.filter(
+            username=getattr(settings, "DEMO_LOGIN_USERNAME", "it"),
+            is_superuser=True,
+            is_active=True,
+        ).first()
+        if demo_user:
+            login(request, demo_user, backend="django.contrib.auth.backends.ModelBackend")
+            return redirect("dashboard")
     login_form = LoginForm()
     return render(request, "registration/login.html", {
         "pagename": "Bienvenida",

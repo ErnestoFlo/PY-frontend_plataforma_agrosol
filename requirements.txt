@@ -1,0 +1,24 @@
+# Framework
+Django>=5.2,<6.0
+
+# Base de datos MySQL (settings.DATABASES -> django.db.backends.mysql)
+mysqlclient>=2.2
+
+# Apps de templates (INSTALLED_APPS)
+django-widget-tweaks>=1.5
+django-template-partials>=24.4
+django-crispy-forms>=2.3
+crispy-tailwind>=1.0
+
+# Motor Jinja2 (frontend/jinja2.py)
+Jinja2>=3.1
+
+# Consumo de API (client/services, client/views)
+requests>=2.32
+urllib3>=2.2
+
+# Parseo HTML (client/models.py)
+beautifulsoup4>=4.12
+
+# ImageField del avatar (client/models.py)
+Pillow>=10.4

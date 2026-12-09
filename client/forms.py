@@ -12,8 +12,8 @@ class ProveedoresForm(forms.Form):
 
 # Formularios de Login y Búsqueda de prueba, usado solamente por testeo
 class LoginForm(forms.Form):
-  usuario = forms.CharField(max_length=240)
-  contrasenia = forms.CharField(max_length=720)
+  username = forms.CharField(max_length=240)
+  password = forms.CharField(max_length=720)
 
 class SearchForm(forms.Form):
   query = forms.CharField(max_length=240, required=False)
